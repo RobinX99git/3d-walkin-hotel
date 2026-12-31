@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Linden Court Budapest — Boutique Apartment House</title>
+<meta name="description" content="Linden Court is a fictional boutique apartment house in Budapest's District VII. Walk from the street entrance through the lobby and a quiet room to the rooftop over the Danube.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js">
+</head>
+<body>
+
+<header class="site-header" id="top">
+  <a class="brand" href="#top" aria-label="Linden Court home">
+    <span class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 32 32" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M16 28V14"/><path d="M16 14C16 8 12 5 6 5c0 6 3 10 10 9Z"/><path d="M16 14c0-6 4-9 10-9 0 6-3 10-10 9Z"/></svg>
+    </span>
+    <span class="brand-text">Linden Court<small>Budapest · District VII</small></span>
+  </a>
+  <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav">Menu</button>
+  <nav class="site-nav" id="siteNav" aria-label="Main">
+    <a href="#walk">The walk in</a>
+    <a href="#rooms">Rooms</a>
+    <a href="#amenities">House notes</a>
+    <a href="#breakfast">Breakfast</a>
+    <a href="#stay">Check-in</a>
+    <a class="nav-cta" href="#book">Book a stay</a>
+  </nav>
+</header>
+
+<!-- Fixed walk counter: number, floor and label follow the scroll -->
+<aside class="walk-meter" id="walkMeter" aria-live="polite">
+  <div class="meter-count"><span id="meterNow">01</span><span class="meter-total"> / 04</span></div>
+  <div class="meter-track" aria-hidden="true"><span id="meterFill"></span></div>
+  <div class="meter-meta">
+    <span id="meterFloor">Street level</span>
+    <strong id="meterLabel">The entrance</strong>
+  </div>
+  <ol class="meter-dots" aria-hidden="true">
+    <li class="is-active"></li><li></li><li></li><li></li>
+  </ol>
+</aside>
+
+<main>
+  <!-- ============ THE WALK ============ -->
+  <div class="walk" id="walk">
+
+    <section class="stop stop--entrance" id="heroStop" data-stop="1" data-floor="Street level" data-label="The entrance">
+      <div class="stop-media hero-3d" id="hero3d">
+        <img class="hero-3d-fallback" src="https://images.unsplash.com/photo-1564501049412-61c2a3083791?q=80&w=1800&auto=format&fit=crop" alt="Historic hotel facade glowing at dusk">
+        <div class="hero-3d-stage" id="hero3dStage" role="img" aria-label="Three-dimensional model of Linden Court at dusk, its windows lit, turning slowly as you scroll"></div>
+        <p class="hero-3d-note" aria-hidden="true">Linden Court at dusk — move your cursor, then scroll</p>
+      </div>
+      <div class="stop-shade shade--left"></div>
+      <div class="stop-copy copy--bottom-left">
+        <p class="eyebrow">Király utca · District VII · Budapest</p>
+        <h1>Come in off<br>the street.</h1>
+        <p class="lede">A 19th-century apartment house, kept small on purpose: fourteen rooms around a linden-shaded courtyard, two streets from the Great Synagogue and a short stroll from Deák tér.</p>
+        <p class="scroll-cue"><span class="cue-line" aria-hidden="true"></span>Scroll to walk in</p>
+      </div>
+    </section>
+
+    <section class="stop stop--lobby" data-stop="2" data-floor="Ground floor" data-label="Lobby &amp; courtyard">
+      <div class="stop-media"><img src="https://images.unsplash.com/photo-1596394516093-501ba68a0ba6?q=80&w=1800&auto=format&fit=crop" alt="Warm, wood-panelled hotel lobby with armchairs" loading="lazy"></div>
+      <div class="stop-shade shade--right"></div>
+      <div class="stop-copy copy--right panel">
+        <p class="eyebrow">Stop two · Ground floor</p>
+        <h2>The lobby still<br>smells of limewood.</h2>
+        <p>Check in at the old porter&rsquo;s desk, take a coffee into the courtyard, and leave the tram noise at the gate. Someone from the house is at the desk from 7:00 to 23:00 — after that, the night bell does the job.</p>
+        <ul class="tick-list">
+          <li>Courtyard garden, open to guests all day</li>
+          <li>Honesty bar with Hungarian wines by the glass</li>
+          <li>Tram 4/6 at Király utca, two minutes on foot</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="stop stop--room" data-stop="3" data-floor="Third floor" data-label="A quiet room">
+      <div class="stop-media"><img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?q=80&w=1800&auto=format&fit=crop" alt="Calm hotel room with a large bed and tall windows" loading="lazy"></div>
+      <div class="stop-shade shade--left"></div>
+      <div class="stop-copy copy--left panel panel--light">
+        <p class="eyebrow">Stop three · Third floor</p>
+        <h2>Thick walls,<br>tall windows,<br>no hurry.</h2>
+        <p>Rooms face the courtyard or the quiet side street — never the tram line. Oak floors, wool blankets from a mill in Győr, and blackout shutters for slow mornings.</p>
+        <p class="price-note">Rooms from <strong>38&nbsp;500&nbsp;Ft</strong> per night</p>
+        <a class="btn btn--dark" href="#rooms">See the rooms</a>
+      </div>
+    </section>
+
+    <section class="stop stop--roof" data-stop="4" data-floor="Rooftop" data-label="Over the Danube">
+      <div class="stop-media"><img src="https://images.unsplash.com/photo-1541849546-216549ae216d?q=80&w=1800&auto=format&fit=crop" alt="The Danube and the Parliament building in Budapest at dusk" loading="lazy"></div>
+      <div class="stop-shade shade--bottom"></div>
+      <div class="stop-copy copy--bottom-center">
+        <p class="eyebrow eyebrow--light">Stop four · Rooftop terrace</p>
+        <h2>End the day above the Danube.</h2>
+        <p class="lede lede--center">The roof terrace looks west over the river toward the Castle District. Breakfast is served up here from May to September; in the evening it is yours for a glass of Furmint and the lights coming on.</p>
+        <div class="cta-row">
+          <a class="btn btn--brass" href="#book">Book a stay</a>
+          <a class="btn btn--ghost" href="#stay">Check-in details</a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============ ROOMS ============ -->
+  <section class="section rooms" id="rooms">
+    <div class="section-head reveal">
+      <p class="eyebrow">Rooms &amp; rates</p>
+      <h2>Fourteen rooms,<br>three ways to sleep.</h2>
+      <p class="section-intro">Every rate includes courtyard access, fast Wi-Fi, and the city tax. Breakfast is 6&nbsp;900&nbsp;Ft per person if you add it — most guests do.</p>
+    </div>
+
+    <article class="room room--feature reveal">
+      <figure><img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?q=80&w=1600&auto=format&fit=crop" alt="Suite with a balcony and a wide bed" loading="lazy"></figure>
+      <div class="room-copy">
+        <p class="room-tag">Most booked</p>
+        <h3>Danube Balcony Room</h3>
+        <p>A corner room on the fourth floor with a narrow balcony for morning coffee and a sightline down to the river between the rooftops. Rain shower, writing desk, and a reading chair that gets the last of the sun.</p>
+        <ul class="room-facts"><li>32 m²</li><li>Sleeps 2</li><li>Balcony</li><li>Rain shower</li></ul>
+        <p class="room-price"><strong>56&nbsp;900&nbsp;Ft</strong> <span>/ night</span></p>
+        <a class="text-link" href="#book" data-room="Danube Balcony Room">Request this room</a>
+      </div>
+    </article>
+
+    <div class="room-row">
+      <article class="room room--offset reveal">
+        <figure><img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?q=80&w=1200&auto=format&fit=crop" alt="Courtyard room with twin beds and soft daylight" loading="lazy"></figure>
+        <div class="room-copy">
+          <h3>Classic Courtyard Room</h3>
+          <p>Faces the linden tree, so summer mornings start with birdsong instead of traffic. King bed or twins — tell us when you book.</p>
+          <ul class="room-facts"><li>24 m²</li><li>Sleeps 2</li><li>Courtyard view</li></ul>
+          <p class="room-price"><strong>38&nbsp;500&nbsp;Ft</strong> <span>/ night</span></p>
+          <a class="text-link" href="#book" data-room="Classic Courtyard Room">Request this room</a>
+        </div>
+      </article>
+
+      <article class="room room--tall reveal">
+        <figure><img src="https://images.unsplash.com/photo-1578683010236-d716f9a3f461?q=80&w=1200&auto=format&fit=crop" alt="Spacious suite bedroom in warm evening light" loading="lazy"></figure>
+        <div class="room-copy">
+          <p class="room-tag">For longer stays</p>
+          <h3>Linden Suite</h3>
+          <p>Two rooms under the eaves: a sitting room with a kitchenette, a bedroom facing the courtyard, and space for a third guest on the day bed. Weekly rate on request.</p>
+          <ul class="room-facts"><li>48 m²</li><li>Sleeps 3</li><li>Kitchenette</li><li>Soaking tub</li></ul>
+          <p class="room-price"><strong>84&nbsp;000&nbsp;Ft</strong> <span>/ night</span></p>
+          <a class="text-link" href="#book" data-room="Linden Suite">Request this room</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ AMENITIES ============ -->
+  <section class="section amenities" id="amenities">
+    <div class="amenities-media reveal">
+      <img src="https://images.unsplash.com/photo-1521017432531-fbd92d768814?q=80&w=1400&auto=format&fit=crop" alt="Reading lounge with tables and warm lamps" loading="lazy">
+      <p class="media-caption">The reading room, off the courtyard — newspapers in Hungarian, English and German.</p>
+    </div>
+    <div class="amenities-copy">
+      <div class="section-head reveal">
+        <p class="eyebrow">House notes</p>
+        <h2>Small house,<br>looked after properly.</h2>
+      </div>
+      <ol class="note-list">
+        <li class="reveal"><span>01</span><div><h3>Courtyard &amp; reading room</h3><p>Work from the garden table, borrow a book, or do nothing at all. The Wi-Fi reaches every corner, including the roof.</p></div></li>
+        <li class="reveal"><span>02</span><div><h3>Honesty bar</h3><p>Tokaji, Egri Bikavér and a short shelf of pálinka. Write what you poured in the book; it lands on your bill at checkout.</p></div></li>
+        <li class="reveal"><span>03</span><div><h3>Bikes &amp; bath towels</h3><p>Two city bikes to borrow for the Danube embankment, and towels for Széchenyi Baths — the M1 metro from Deák tér gets you there in fifteen minutes.</p></div></li>
+        <li class="reveal"><span>04</span><div><h3>Airport transfer</h3><p>We book a fixed-price car from Liszt Ferenc Airport for 14&nbsp;500&nbsp;Ft, or point you to the 100E bus, which stops at Deák tér.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ BREAKFAST ============ -->
+  <section class="breakfast" id="breakfast">
+    <div class="breakfast-copy reveal">
+      <p class="eyebrow eyebrow--light">Breakfast · 7:00–10:30</p>
+      <h2>From the market,<br>not the freezer.</h2>
+      <p>Sourdough from a bakery on Klauzál tér, cheese and cold cuts from the Great Market Hall, eggs however you like them, and apricot jam we make in July when the fruit is cheap and perfect.</p>
+      <p class="price-note price-note--light">6&nbsp;900&nbsp;Ft per person · children under 10 eat free</p>
+      <p class="small-note">Gluten-free and vegan trays with a day&rsquo;s notice. Rooftop service May–September, weather permitting.</p>
+    </div>
+    <figure class="breakfast-media reveal">
+      <img src="https://images.unsplash.com/photo-1504754524776-8f4f37790ca0?q=80&w=1600&auto=format&fit=crop" alt="A breakfast table with bread, fruit and coffee" loading="lazy">
+    </figure>
+  </section>
+
+  <!-- ============ CHECK-IN ============ -->
+  <section class="section stay" id="stay">
+    <div class="section-head reveal">
+      <p class="eyebrow">Before you arrive</p>
+      <h2>Check-in, plainly.</h2>
+    </div>
+    <div class="stay-rows">
+      <div class="stay-row reveal"><h3>Check-in</h3><p>From <strong>15:00</strong> at the porter&rsquo;s desk. Arriving earlier? Leave your bags with us and take a courtyard coffee — rooms are often ready by noon.</p></div>
+      <div class="stay-row reveal"><h3>Check-out</h3><p>By <strong>11:00</strong>. Late checkout until 14:00 is 9&nbsp;000&nbsp;Ft when the next guest allows it; ask the evening before.</p></div>
+      <div class="stay-row reveal"><h3>Getting here</h3><p>12 Király utca, 1075 Budapest. Metro M1/M2/M3 to Deák Ferenc tér (6 minutes on foot), or tram 4/6 to Király utca. The gate code comes with your confirmation.</p></div>
+      <div class="stay-row reveal"><h3>Payment &amp; cancellation</h3><p>Pay at the house by card or in forints. Free cancellation until 48 hours before arrival; after that, the first night is charged.</p></div>
+      <div class="stay-row reveal"><h3>Dogs</h3><p>One well-behaved dog per room, 4&nbsp;000&nbsp;Ft per night, courtyard rooms only. The linden tree approves.</p></div>
+    </div>
+  </section>
+
+  <!-- ============ BOOKING ============ -->
+  <section class="book" id="book">
+    <figure class="book-media" aria-hidden="true">
+      <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?q=80&w=1800&auto=format&fit=crop" alt="" loading="lazy">
+    </figure>
+    <div class="book-inner">
+      <div class="book-copy reveal">
+        <p class="eyebrow eyebrow--light">Book direct</p>
+        <h2>Tell us when,<br>we&rsquo;ll keep a room.</h2>
+        <p>Booking direct saves the commission and gets you the courtyard coffee on arrival. Send the dates and we reply within a few hours, 7:00–23:00 Budapest time.</p>
+        <p class="book-contact">Prefer to write plainly?<br><a href="mailto:stay@example.com?subject=Linden%20Court%20booking%20request">stay@example.com</a> · <a href="tel:+3615550123">+36 1 555 0123</a></p>
+      </div>
+      <form class="book-form reveal" id="bookForm">
+        <label>Your name<input type="text" name="name" autocomplete="name" placeholder="e.g. Anna Kovács" required></label>
+        <div class="form-pair">
+          <label>Arrival<input type="date" name="arrival" required></label>
+          <label>Departure<input type="date" name="departure" required></label>
+        </div>
+        <div class="form-pair">
+          <label>Room
+            <select name="room" id="roomSelect">
+              <option>Classic Courtyard Room — 38 500 Ft/night</option>
+              <option selected>Danube Balcony Room — 56 900 Ft/night</option>
+              <option>Linden Suite — 84 000 Ft/night</option>
+              <option>Not sure yet — advise me</option>
+            </select>
+          </label>
+          <label>Guests
+            <select name="guests"><option>1</option><option selected>2</option><option>3</option></select>
+          </label>
+        </div>
+        <label>Anything we should know?<textarea name="notes" rows="3" placeholder="Late arrival, twins instead of a king, a quiet floor…"></textarea></label>
+        <button class="btn btn--brass btn--wide" type="submit">Send booking request by email</button>
+        <p class="form-note">This opens your email app with the details filled in — nothing is charged and no room is held until we reply.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-brand">
+    <p class="footer-name">Linden Court</p>
+    <p>12 Király utca, 1075 Budapest · District VII<br>stay@example.com · +36 1 555 0123</p>
+  </div>
+  <nav class="footer-nav" aria-label="Footer">
+    <a href="#walk">The walk in</a>
+    <a href="#rooms">Rooms</a>
+    <a href="#breakfast">Breakfast</a>
+    <a href="#book">Book a stay</a>
+  </nav>
+  <p class="footer-concept">Concept website for a fictional boutique hotel. The name, address, prices and contact details are illustrative, created to show how a real Budapest property could present itself online. Photography via Unsplash.</p>
+  <p class="footer-legal">© <span id="year">2026</span> Linden Court concept. Built in Budapest.</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="js/main.js"></script>
+<script type="module" src="js/three-hero.js"></script>
+</body>
+</html>
