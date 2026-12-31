@@ -8,8 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20261231d">
-<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js">
+<link rel="stylesheet" href="css/style.css?v=20261231e">
 </head>
 <body>
 
@@ -49,10 +48,8 @@
   <div class="walk" id="walk">
 
     <section class="stop stop--entrance" id="heroStop" data-stop="1" data-floor="Street level" data-label="The entrance">
-      <div class="stop-media hero-3d" id="hero3d">
-        <img class="hero-3d-fallback" src="https://images.unsplash.com/photo-1551867633-194f125bddfa?q=80&w=1800&auto=format&fit=crop" alt="Budapest and the Danube at golden hour">
-        <div class="hero-3d-stage" id="hero3dStage" role="img" aria-label="Realistic three-dimensional model of Linden Court at dusk, lit windows, mansard roof and wet cobblestone street"></div>
-        <p class="hero-3d-note" aria-hidden="true">Linden Court at dusk — scroll to walk in</p>
+      <div class="stop-media hero-photo">
+        <img class="hero-photo-img" src="https://commons.wikimedia.org/wiki/Special:FilePath/Gresham%20palota.jpg?width=1920" alt="Grand historic Budapest apartment house facade with mansard roof and arched entrance" fetchpriority="high">
       </div>
       <div class="stop-shade shade--left"></div>
       <div class="stop-copy copy--bottom-left">
@@ -250,13 +247,12 @@
     <a href="#breakfast">Breakfast</a>
     <a href="#book">Book a stay</a>
   </nav>
-  <p class="footer-concept">Concept website for a fictional boutique hotel. The name, address, prices and contact details are illustrative, created to show how a real Budapest property could present itself online. Photography via Unsplash.</p>
+  <p class="footer-concept">Concept website for a fictional boutique hotel. The name, address, prices and contact details are illustrative, created to show how a real Budapest property could present itself online. Photography via Unsplash; hero facade: Gresham Palace, Budapest, by michael clarke stuff, CC BY-SA 2.0, via Wikimedia Commons.</p>
   <p class="footer-legal">© <span id="year">2026</span> Linden Court concept. Built in Budapest.</p>
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
-<script src="js/main.js?v=20261231d"></script>
-<script type="module" src="js/three-hero.js?v=20261231d"></script>
+<script src="js/main.js?v=20261231e"></script>
 </body>
 </html>

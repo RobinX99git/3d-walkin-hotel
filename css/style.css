@@ -264,3 +264,8 @@ h3{font-size:1.55rem}
   .stop--entrance .stop-copy{padding-left:4.9rem}
   .stop--roof .stop-copy{padding-left:4.9rem}
 }
+
+/* QA fix 2026-12-31e: real-photo hero, no 3D */
+.stop-media.hero-photo{inset:0;background:#16222e}
+.hero-photo-img{width:100%;height:100%;object-fit:cover;object-position:center 42%;filter:brightness(.8) saturate(1.08) contrast(1.05) sepia(.18);will-change:transform}
+.stop--entrance .stop-shade{background:linear-gradient(90deg,rgba(10,16,13,.9) 0%,rgba(10,16,13,.62) 44%,rgba(20,26,34,.18) 76%,rgba(20,26,34,.08)),linear-gradient(0deg,rgba(10,16,13,.72),rgba(10,16,13,0) 46%),linear-gradient(180deg,rgba(18,28,44,.38),rgba(18,28,44,0) 34%)}

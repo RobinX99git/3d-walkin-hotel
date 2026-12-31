@@ -153,6 +153,12 @@
     stops.forEach(function (stop, stopIndex) {
       var img = stop.querySelector(".stop-media img");
       var copy = stop.querySelector(".stop-copy");
+      if (stopIndex === 0) gsap.fromTo(img,
+        { scale: 1.16, yPercent: 2 },
+        {
+          scale: 1.04, yPercent: -3, ease: "none",
+          scrollTrigger: { trigger: stop, start: "top top", end: "bottom top", scrub: true }
+        });
       if (stopIndex > 0) gsap.fromTo(img,
         { scale: 1.14, yPercent: -3 },
         {
@@ -173,6 +179,14 @@
         onEnterBack: function () { setStop(stop); }
       });
     });
+
+    /* Hero photo mouse parallax (fine pointers only) */
+    var heroStop = stops[0], heroImg = heroStop && heroStop.querySelector(".hero-photo-img");
+    if (heroImg && window.matchMedia("(pointer: fine)").matches) {
+      heroStop.addEventListener("pointermove", function (e) {
+        gsap.to(heroImg, { x: (e.clientX / window.innerWidth - 0.5) * -18, duration: 0.9, ease: "power2.out", overwrite: "auto" });
+      }, { passive: true });
+    }
 
     /* Progress line across the whole walk */
     gsap.fromTo(meterFill,
