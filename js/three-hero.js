@@ -40,7 +40,7 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
   });
   stage.appendChild(renderer.domElement);
   var scene = new THREE.Scene();
-  scene.fog = new THREE.Fog(0x1a2733, 26, 58);
+  scene.fog = new THREE.Fog(0x16222e, 19, 52);
   var camera = new THREE.PerspectiveCamera(38, 1, 0.1, 140);
   var seed = 7;
   function rnd() { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }
@@ -446,14 +446,14 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
   }));
   world.add(dust);
 
-  var framing = { houseX: 3.6, camY: 4.6, camZ: 24.5 };
+  var framing = { houseX: 3.2, camY: 5.4, camZ: 32 };
   function layout() {
     var w = container.clientWidth || 1, h = container.clientHeight || 1;
     renderer.setSize(w, h, false);
     camera.aspect = w / h; camera.updateProjectionMatrix();
-    if (camera.aspect < 0.75) framing = { houseX: 0, camY: 6.4, camZ: 34 };
-    else if (camera.aspect < 1.15) framing = { houseX: 1.4, camY: 5.4, camZ: 29 };
-    else framing = { houseX: 3.6, camY: 4.6, camZ: 24.5 };
+    if (camera.aspect < 0.75) framing = { houseX: 0, camY: 7.2, camZ: 44 };
+    else if (camera.aspect < 1.15) framing = { houseX: 1.2, camY: 6.2, camZ: 37 };
+    else framing = { houseX: 3.2, camY: 5.4, camZ: 32 };
     world.position.x = framing.houseX;
   }
   var mouseTarget = { x: 0, y: 0 }, mouse = { x: 0, y: 0 }, scrollSmooth = 0;
@@ -477,7 +477,7 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
       framing.camY + scrollSmooth * 2.6 - mouse.y * 0.7,
       framing.camZ - scrollSmooth * 3.2
     );
-    camera.lookAt(framing.houseX * 0.78, 5.6 + scrollSmooth * 0.9, 0);
+    camera.lookAt(framing.houseX * 0.78, 6.9 + scrollSmooth * 0.7, 0);
     if (!reduced) {
       doorGlow.intensity = 18 + Math.sin(elapsed * 6.7) * 1.2;
       lanternLights.forEach(function (pl, i) { pl.intensity = 14 + Math.sin(elapsed * 8.3 + i * 2.1) * 1.4; });
