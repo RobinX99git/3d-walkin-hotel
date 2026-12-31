@@ -30,10 +30,12 @@ python3 -m http.server 8000
 - `js/main.js` — GSAP ScrollTrigger walk (counter, labels, parallax stops),
   mobile nav, and the booking form's mailto builder
 - `js/three-hero.js` — the Three.js entrance scene (ES module; Three.js
-  0.160.0 pinned on jsDelivr). The house is procedural geometry — box
-  volumes, cone hip roofs, instanced emissive window panes, linden trees,
-  street lamps, a skyline silhouette — with dusk hemisphere/directional/
-  point lighting and soft shadows. Slow idle rotation, scroll-linked
+  0.160.0 pinned on jsDelivr). Procedural canvas textures (plaster,
+  stone, roof tiles, cobblestones, window interiors, door) with
+  bump, recessed emissive windows, balconies, dormers, bare linden
+  trees, street lamps and fogged neighbours; ACES tone mapping,
+  soft shadows, dusk hemisphere/directional/point lighting.
+  Restart-safe: scrolling back to the hero always revives the canvas. Slow idle rotation, scroll-linked
   rotation and camera rise, and mouse parallax; framing adapts so the house
   sits right of the headline on wide screens and centred above the copy on
   phones.
@@ -50,6 +52,6 @@ python3 -m http.server 8000
   still frame), and the counter still updates without GSAP via
   IntersectionObserver.
 - The 3D hero pauses when scrolled off-screen or the tab is hidden, caps
-  pixel ratio at 1.75, resizes with its container, and falls back to the
-  entrance photograph if WebGL or the Three.js CDN module is unavailable —
+  pixel ratio at 1.75, resizes with its container, and falls back to a real
+  Budapest Danube photograph if WebGL or the Three.js CDN module is unavailable —
   the photo only fades out after the scene's first frame renders.

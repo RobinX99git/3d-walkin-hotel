@@ -39,7 +39,7 @@
       if (!roomSelect) return;
       var wanted = link.getAttribute("data-room");
       for (var i = 0; i < roomSelect.options.length; i++) {
-        if (roomSelect.options[i].text.indexOf(wanted) === 0) {
+        if (wanted.indexOf(roomSelect.options[i].text.split(" —")[0]) === 0) {
           roomSelect.selectedIndex = i;
           break;
         }
@@ -95,6 +95,28 @@
     });
   }
 
+  /* Deterministic walk state: recomputed from scroll position on
+     every scroll/resize, so returning to the top always resets
+     the counter to 01 and the header to its walk state. */
+  function syncWalkState() {
+    var stopsEls = document.querySelectorAll(".stop");
+    var mid = window.innerHeight * 0.55, current = stopsEls[0];
+    stopsEls.forEach(function (s) {
+      var r = s.getBoundingClientRect();
+      if (r.top <= mid && r.bottom > mid) current = s;
+    });
+    if (window.scrollY < 40) current = stopsEls[0];
+    if (current && window.__setWalkStop) window.__setWalkStop(current);
+    var meterEl = document.getElementById("walkMeter");
+    var walkEl = document.getElementById("walk");
+    if (meterEl && walkEl) {
+      var wr = walkEl.getBoundingClientRect();
+      meterEl.classList.toggle("is-hidden", wr.bottom < window.innerHeight * 0.35);
+    }
+  }
+  window.addEventListener("scroll", syncWalkState, { passive: true });
+  window.addEventListener("resize", syncWalkState);
+
   /* ---------- GSAP walk: counter + labels follow the scroll ---------- */
   var meter = document.getElementById("walkMeter");
   var meterNow = document.getElementById("meterNow");
@@ -105,8 +127,11 @@
   var stops = Array.prototype.slice.call(document.querySelectorAll(".stop"));
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  var currentStopN = 0;
   function setStop(stop) {
     var n = parseInt(stop.getAttribute("data-stop"), 10);
+    if (n === currentStopN) return;
+    currentStopN = n;
     if (meterNow) meterNow.textContent = (n < 10 ? "0" : "") + n;
     if (meterFloor) meterFloor.textContent = stop.getAttribute("data-floor");
     if (meterLabel) meterLabel.textContent = stop.getAttribute("data-label");
@@ -119,21 +144,22 @@
     }
   }
 
+  window.__setWalkStop = setStop;
   if (window.gsap && window.ScrollTrigger && !reduced) {
     gsap.registerPlugin(ScrollTrigger);
 
     /* Each stop: image drifts and settles as you arrive — the "move"
        that joins one stop to the next. Copy rises into place. */
-    stops.forEach(function (stop) {
+    stops.forEach(function (stop, stopIndex) {
       var img = stop.querySelector(".stop-media img");
       var copy = stop.querySelector(".stop-copy");
-      gsap.fromTo(img,
+      if (stopIndex > 0) gsap.fromTo(img,
         { scale: 1.14, yPercent: -3 },
         {
           scale: 1.02, yPercent: 3, ease: "none",
           scrollTrigger: { trigger: stop, start: "top bottom", end: "bottom top", scrub: true }
         });
-      gsap.fromTo(copy,
+      if (stopIndex > 0) gsap.fromTo(copy,
         { y: 56, opacity: 0 },
         {
           y: 0, opacity: 1, duration: 0.9, ease: "power3.out",
@@ -193,4 +219,5 @@
     }
     if (meterFill) meterFill.style.width = "25%";
   }
+  syncWalkState();
 })();
